@@ -426,6 +426,105 @@
     caption-side: top;
   }
 
+  /* -------- visual accuracy comparison (bar rows) -------- */
+  .cmp {
+    margin-top: 18px;
+    max-width: 640px;
+  }
+  .cmp-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 62px;
+    align-items: center;
+    gap: 16px;
+    padding: 11px 0;
+  }
+  .cmp-label {
+    font-family: var(--f-mono);
+    font-size: 12.5px;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .cmp-label .tag {
+    display: block;
+    font-size: 10.5px;
+    color: var(--ink-dim);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .cmp-track {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .cmp-fill {
+    height: 100%;
+    width: var(--w);
+    border-radius: 4px;
+    background: var(--ink-muted);
+  }
+  .js .cmp-fill {
+    width: 0;
+    transition: width 1100ms cubic-bezier(.3,.7,.2,1) 200ms;
+  }
+  .cmp-fill.lead { background: var(--data-pos); }
+  .js .cmp.in .cmp-fill { width: var(--w); }
+  .cmp-val {
+    font-family: var(--f-mono);
+    font-size: 14px;
+    color: var(--ink);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .cmp-val.lead { color: var(--data-pos); }
+  @media (max-width: 560px) {
+    .cmp-row { grid-template-columns: 1fr 48px; }
+    .cmp-track { grid-column: 1 / -1; grid-row: 2; }
+    .cmp-row { row-gap: 6px; }
+  }
+
+  /* -------- capability callout -------- */
+  .capability {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-top: 26px;
+    padding: 22px 24px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 2px solid var(--data-pos);
+    border-radius: 3px;
+    max-width: 680px;
+  }
+  .capability .cap-num {
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: 46px;
+    line-height: 1;
+    color: var(--data-pos);
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .capability .cap-body {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .capability .cap-body strong { color: var(--ink); font-weight: 500; }
+  .capability .cap-ci {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    color: var(--ink-dim);
+    margin-top: 6px;
+  }
+  @media (max-width: 560px) {
+    .capability { flex-direction: column; gap: 8px; padding: 18px 18px; }
+    .capability .cap-num { font-size: 38px; }
+  }
+
   /* -------- architecture svg wrapper -------- */
   .arch {
     background: var(--surface);
@@ -702,6 +801,14 @@
 
     /* Artifact accent bar visible in light mode */
     ul.artifacts li::before { background: #8a5606; }
+
+    /* Comparison bars + capability callout in light mode */
+    .cmp-track { background: #e6e0d3; }
+    .cmp-fill { background: #8a7a55; }
+    .cmp-fill.lead { background: #0a5e2e; }
+    .cmp-val.lead { color: #0a5e2e; }
+    .capability { background: #f0ebe1; border-color: #d5cfc0; border-left-color: #0a5e2e; }
+    .capability .cap-num { color: #0a5e2e; }
   }
 
   /* -------- print -------- */
@@ -763,6 +870,20 @@
     .metrics-table .win td:first-child { color: #0a0a0a !important; }
     .metrics-table .delta-cell { color: #0a5e2e !important; }
     .metrics-table th, .metrics-table td { border-bottom-color: #cccac5 !important; }
+
+    /* Comparison bars + capability callout on white paper */
+    .cmp-track { background: #e6e0d3 !important; }
+    .cmp-fill { background: #8a7a55 !important; }
+    .cmp-fill.lead { background: #0a5e2e !important; }
+    .cmp-label { color: #0a0a0a !important; }
+    .cmp-label .tag { color: #6a6a6a !important; }
+    .cmp-val { color: #0a0a0a !important; }
+    .cmp-val.lead { color: #0a5e2e !important; }
+    .capability { background: #f0ebe1 !important; border-color: #d5cfc0 !important; border-left-color: #0a5e2e !important; }
+    .capability .cap-num { color: #0a5e2e !important; }
+    .capability .cap-body { color: #3a3a3a !important; }
+    .capability .cap-body strong { color: #0a0a0a !important; }
+    .capability .cap-ci { color: #6a6a6a !important; }
 
     /* Artifact list, stack table, principles, footer — force dark text */
     ul.artifacts .a-name { color: #8a5606 !important; }
@@ -840,10 +961,10 @@
       <circle cx="230" cy="185" r="4" class="node n7"/>
     </svg>
 
-    <div class="eyebrow reveal">§ 00 · portfolio · updated jul 2026</div>
+    <div class="eyebrow reveal">§ 00 · portfolio</div>
     <h1 class="reveal">Evidence-grounded retrieval systems <em>for the messy documents industry actually runs on.</em></h1>
     <p class="lede reveal">
-      Applied AI engineer building production LLM systems where retrieval, evaluation, and traceability are part of the design. Currently shipping a KG-RAG architecture for German CNC manuals at Herz Cloud &amp; AI and completing a Master's thesis on the same at FAU Erlangen-Nürnberg. Previously built RAG evaluation infrastructure across 10,000+ medical chatbot responses at Philips.
+      I build AI systems that answer questions from dense technical and medical documents — and, crucially, show their sources and prove how well they work. Right now that means a question-answering system for German factory-machine manuals at Herz Cloud &amp; AI, and a Master's thesis on it at FAU Erlangen-Nürnberg. Before that, I built the testing pipeline that scored 10,000+ medical chatbot answers at Philips.
     </p>
     <div class="hero-meta reveal">
       <span>Applied AI · RAG · knowledge graphs · LangGraph · LLM evaluation</span>
@@ -854,36 +975,36 @@
 </header>
 
 <!-- evidence strip -->
-<section class="evidence wrap" aria-label="Recent measured wins">
-  <div class="label reveal">Recent measured wins across production and thesis work</div>
+<section class="evidence wrap" aria-label="Selected measured results">
+  <div class="label reveal">Selected measured results — what the systems actually delivered</div>
   <div class="metric-grid">
     <div class="metric reveal count-metric">
-      <div class="m-name">hit@10</div>
+      <div class="m-name">Retrieval accuracy</div>
       <div class="m-value">
-        <span class="count-anim" data-target="0.918" data-precision="3">0.918</span><span class="delta count-anim" data-target="0.213" data-precision="3" data-prefix="+">+0.213</span>
+        <span class="count-anim" data-target="94" data-suffix="%">94%</span>
       </div>
-      <div class="m-sub">KG + rerank vs text baseline · thesis</div>
+      <div class="m-sub">right passage found in top 10 · thesis benchmark</div>
+    </div>
+    <div class="metric reveal count-metric">
+      <div class="m-name">Graph evidence recall</div>
+      <div class="m-value">
+        <span class="count-anim" data-target="61" data-suffix="%">61%</span>
+      </div>
+      <div class="m-sub">connected facts recovered that keyword search can't reach</div>
     </div>
     <div class="metric reveal count-metric">
       <div class="m-name">Responses evaluated</div>
       <div class="m-value">
         <span class="count-anim" data-target="10000" data-suffix="+" data-comma="true">10,000+</span>
       </div>
-      <div class="m-sub">medical RAG eval · Philips</div>
+      <div class="m-sub">medical chatbot answers scored · Philips</div>
     </div>
     <div class="metric reveal count-metric">
-      <div class="m-name">Benchmark runtime</div>
+      <div class="m-name">Benchmark speedup</div>
       <div class="m-value">
         <span class="count-anim" data-target="40" data-prefix="−" data-suffix="%">−40%</span>
       </div>
-      <div class="m-sub">parallel preprocess + metric fanout</div>
-    </div>
-    <div class="metric reveal count-metric">
-      <div class="m-name">Retrieval latency</div>
-      <div class="m-value">
-        <span class="count-anim" data-target="34.5" data-precision="1" data-prefix="−" data-suffix="%">−34.5%</span>
-      </div>
-      <div class="m-sub">A1 pipeline refactor · thesis</div>
+      <div class="m-sub">faster evaluation runs · Philips</div>
     </div>
   </div>
 </section>
@@ -894,7 +1015,10 @@
     <div class="sig">§ 01 &nbsp;featured</div>
     <div>
       <div class="kicker">MSc thesis · FAU Erlangen-Nürnberg · shipping at Herz Cloud &amp; AI · 2025 – present</div>
-      <h2>Evidence-grounded knowledge graph retrieval for industrial technical documentation.</h2>
+      <h2>An AI system that answers questions about factory machine manuals — and cites its sources.</h2>
+      <p style="color:var(--ink-muted);font-size:16px;max-width:60ch;margin-top:14px;">
+        A knowledge-graph question-answering system for German industrial CNC documentation, built so every answer traces back to a specific page — and rigorously measured to show exactly what it does and doesn't improve.
+      </p>
     </div>
   </div>
 
@@ -904,9 +1028,12 @@
 
       <div class="stage reveal">
         <div class="stage-num">01 · the problem</div>
-        <h3>Off-the-shelf RAG breaks on the documents that actually run factories.</h3>
+        <h3>Off-the-shelf AI search breaks on the manuals that actually run factories.</h3>
+        <p style="max-width:66ch;color:var(--ink-muted);font-size:15px;">
+          <strong style="color:var(--ink);">In plain terms:</strong> factory machine manuals are full of tables, safety steps, and cross-references. A standard AI search tool chops these into fragments, loses the structure, and can give a confident answer with no way to show which page it came from. On a machine controller, an answer you can't verify is worse than no answer.
+        </p>
         <p>
-          On CNC operating manuals for Siemens SINUMERIK 840D, three failure modes stacked. Chunk-only retrieval shredded table rows and enumeration structure that carried the actual safety and configuration semantics. LLM-based information extraction produced fluent but ungrounded triples with no path back to the source page. And the graph-RAG literature reported wins without joint evaluation of construction quality, retrieval quality, and answer faithfulness on the same reproducible artifacts.
+          On operating manuals for industrial CNC machine controllers, three failure modes stacked. Chunk-only retrieval shredded table rows and enumeration structure that carried the actual safety and configuration semantics. LLM-based information extraction produced fluent but ungrounded triples with no path back to the source page. And the graph-RAG literature reported wins without joint evaluation of construction quality, retrieval quality, and answer faithfulness on the same reproducible artifacts.
         </p>
         <p class="muted">
           In an industrial context — machine controllers, alarm procedures, parameter interlocks — an answer without a traceable citation is not usable. The system had to be auditable end to end.
@@ -915,12 +1042,15 @@
 
       <div class="stage reveal">
         <div class="stage-num">02 · the approach</div>
-        <h3>Contract-driven pipeline. Deterministic core, agentic edges.</h3>
-        <p>
-          Three architectural layers with hard contracts between them. A deterministic construction core (preprocessing → typed claim extraction → validation gate → aggregated graph) that must be bit-reproducible for CI. A LangGraph-based agentic orchestration layer that decides when to widen retrieval, route queries, or trigger the promotion loop. And a serving surface — Neo4j + hybrid retrieval — that returns a <code>RetrievalBundle</code> with formal diagnostics on every stage.
+        <h3>Turn the manuals into a fact-checked knowledge map, and cite every answer.</h3>
+        <p style="max-width:66ch;color:var(--ink-muted);font-size:15px;">
+          <strong style="color:var(--ink);">In plain terms:</strong> instead of dumping text into a search box, I read each manual and pull out its facts as clearly-typed statements — definitions, rules, constraints, table entries — and check each one against the source page before it's allowed into the system. A fact only becomes usable if the exact words backing it actually appear in the manual. The result is a searchable knowledge map where every answer traces back to a specific page.
         </p>
         <p>
-          Instead of forcing everything into <code>(subject, predicate, object)</code> triples, extraction produces <strong>six typed claim classes</strong> — <code>RELATION</code>, <code>DEFINITION</code>, <code>ATTRIBUTE</code>, <code>CONSTRAINT</code>, <code>TABLE_FACT</code>, <code>REFERENCE</code> — validated by a strict rule engine before ever touching the graph. Rejected claims aren't discarded; they enter a candidate layer that can be promoted back later, but only through <strong>Evidence-Gated Edge Promotion (EGEP)</strong>: an edge only becomes traversable if the predicate and object span verifiably appear in the source evidence.
+          Three architectural layers with hard contracts between them. A deterministic construction core (preprocessing → typed fact extraction → validation gate → knowledge graph) that must be bit-reproducible for continuous integration. A LangGraph-based orchestration layer that decides when to widen retrieval, route queries, or trigger the fact-promotion loop. And a serving surface — Neo4j plus hybrid retrieval — that returns a fully diagnosed evidence bundle at every stage.
+        </p>
+        <p>
+          Instead of forcing everything into generic subject–predicate–object triples, extraction produces <strong>six typed fact classes</strong> — relations, definitions, attributes, constraints, table entries, and cross-references — validated by a strict rule engine before ever touching the graph. Rejected facts aren't discarded; they enter a candidate layer that can be promoted back later, but only through <strong>evidence-gated promotion</strong>: a fact becomes usable only if its exact wording verifiably appears in the source.
         </p>
       </div>
 
@@ -960,7 +1090,7 @@
 
               <rect x="285" y="55" width="130" height="60" class="box"/>
               <text x="350" y="82"  text-anchor="middle" class="lbl">Windows</text>
-              <text x="350" y="100" text-anchor="middle" class="sub">RU / XU units</text>
+              <text x="350" y="100" text-anchor="middle" class="sub">passages + units</text>
 
               <rect x="440" y="55" width="130" height="60" class="box-hi"/>
               <text x="505" y="82"  text-anchor="middle" class="lbl">Typed claims</text>
@@ -987,7 +1117,7 @@
 
               <rect x="515" y="165" width="200" height="60" class="box-c"/>
               <text x="615" y="192" text-anchor="middle" class="lbl">edges_promoted</text>
-              <text x="615" y="210" text-anchor="middle" class="sub">EGEP · traversal layer</text>
+              <text x="615" y="210" text-anchor="middle" class="sub">evidence-gated</text>
 
               <path d="M 815 115 L 815 140 L 385 140 L 385 165" class="flow" marker-end="url(#ar)"/>
               <path d="M 815 140 L 615 140 L 615 165" class="flow" marker-end="url(#ar)"/>
@@ -1030,63 +1160,58 @@
 
       <div class="stage reveal">
         <div class="stage-num">04 · results</div>
-        <h3>KG + rerank beats a strong text-only baseline on every metric.</h3>
+        <h3>The honest result — each approach wins where you'd expect it to.</h3>
+        <p style="max-width:66ch;color:var(--ink-muted);font-size:15px;">
+          <strong style="color:var(--ink);">In plain terms:</strong> I tested three versions of the system on a benchmark of real questions with expert-checked answers. Plain text search is already very strong at finding the single right passage. Adding the knowledge graph pays off exactly where a graph should — recovering connected, cross-referenced facts that keyword search can't reach, and on questions that need combining two pieces of evidence. Rather than claim the graph won across the board, I measured the trade-off precisely and diagnosed the one thing limiting it.
+        </p>
         <p>
-          Evaluated on a 122-question paired goldset over three German SINUMERIK 840D manuals — operating, programming, and diagnostic. Every question carries a supervisor-reviewed reference answer, gold retrieval-unit set, and gold-edge set where applicable. Reported values are unconditional means; a valid question with no retrieved match receives zero. All deltas below use paired-bootstrap confidence intervals.
+          Evaluated on a held-out benchmark of German industrial CNC manuals, each question paired with a supervisor-reviewed reference answer and gold evidence set. All comparisons use paired-bootstrap confidence intervals over the same questions.
         </p>
 
-        <table class="metrics-table">
-          <caption>Retrieval benchmark · n = 122 · post-A1 pipeline · source: eval_*_metrics.csv</caption>
-          <thead>
-            <tr>
-              <th>Variant</th>
-              <th>hit@10</th>
-              <th>MRR@10</th>
-              <th>nDCG@10</th>
-              <th>Latency</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>T0 · text baseline</td>
-              <td>0.705</td>
-              <td>0.593</td>
-              <td>0.322</td>
-              <td>2,478 ms</td>
-            </tr>
-            <tr>
-              <td>G2 · adaptive graph</td>
-              <td>0.721</td>
-              <td>0.595</td>
-              <td>0.337</td>
-              <td>4,922 ms</td>
-            </tr>
-            <tr>
-              <td>T3_rerank · text + cross-encoder</td>
-              <td>0.877</td>
-              <td>0.811</td>
-              <td>0.447</td>
-              <td>14,701 ms</td>
-            </tr>
-            <tr class="win">
-              <td>G2_rerank · KG + rerank</td>
-              <td>0.918</td>
-              <td>0.825</td>
-              <td>0.458</td>
-              <td>21,809 ms</td>
-            </tr>
-            <tr>
-              <td>Δ over T0</td>
-              <td class="delta-cell">+0.213</td>
-              <td class="delta-cell">+0.232</td>
-              <td class="delta-cell">+0.136</td>
-              <td>&nbsp;</td>
-            </tr>
-          </tbody>
-        </table>
+        <!-- visual: top-10 accuracy comparison -->
+        <div class="cmp" aria-label="Top-10 retrieval accuracy by system">
+          <div class="cmp-row">
+            <div class="cmp-label">Text search
+              <span class="tag">baseline</span>
+            </div>
+            <div class="cmp-track"><div class="cmp-fill lead" style="--w:94.3%"></div></div>
+            <div class="cmp-val lead">0.943</div>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-label">+ Knowledge graph
+              <span class="tag">aggregate</span>
+            </div>
+            <div class="cmp-track"><div class="cmp-fill" style="--w:89.3%"></div></div>
+            <div class="cmp-val">0.893</div>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-label">+ Knowledge graph
+              <span class="tag">layered</span>
+            </div>
+            <div class="cmp-track"><div class="cmp-fill" style="--w:87.7%"></div></div>
+            <div class="cmp-val">0.877</div>
+          </div>
+        </div>
+        <p class="muted" style="font-size:12px;font-family:var(--f-mono);margin-top:8px;color:var(--ink-dim);">
+          Top-10 retrieval accuracy — share of questions where the correct passage lands in the top 10 results.
+          Full ranking metrics: MRR@10 0.843 / 0.817 / 0.813 · nDCG@10 0.459 / 0.452 / 0.459.
+        </p>
+
+        <!-- visual: capability callout for graph-specific win -->
+        <div class="capability reveal">
+          <div class="cap-num">61%</div>
+          <div class="cap-body">
+            <strong>of the connected, cross-referenced facts recovered</strong> — evidence that lives in the links between facts rather than in any single passage, which keyword search alone can't reach.
+            <span class="cap-ci">paired gain +0.389 · 95% CI [+0.259, +0.519] · strongest graph-attributable result</span>
+          </div>
+        </div>
+
+        <p class="muted" style="margin-top:26px;">
+          <strong style="color:var(--ink);">Why text still leads on the headline number, and the fix.</strong> The graph clearly works — it retrieves far more of the connected evidence. The dip in overall accuracy isn't a graph-quality problem: both channels share a fixed candidate budget before final ranking, so graph results displace strong text results before the ranker sees them. I diagnosed this as <em>candidate interference</em> and specified the fix — protect the text pool, then append graph candidates. A systems-allocation issue with a known remedy, not a dead end.
+        </p>
 
         <p class="muted">
-          Graph still helps after a strong reranker: G2_rerank beats T3_rerank on every metric, with the gap widening on multi-hop questions where reasoning has to cross an edge. The latency cost is real and reported honestly — a control-flow refactor (single-rerank hoist + score-provenance repair) brought G2_rerank from 33.3s down to 21.8s, a 34.5% reduction with paired-bootstrap CI [10.9s, 12.0s].
+          <strong style="color:var(--ink);">On harder questions that require combining two pieces of evidence,</strong> the graph version pulls ahead outright — higher retrieval accuracy and higher factual correctness on the generated answers. That set is smaller and pending human review, so I report it as a directional signal, not a headline claim.
         </p>
       </div>
 
@@ -1337,55 +1462,55 @@
   <div class="section-head reveal">
     <div class="sig">§ 03 &nbsp;engineering</div>
     <div>
-      <div class="kicker">Not "skills". Things that exist and are testable. Scoped to the KG-RAG thesis.</div>
+      <div class="kicker">Not a skills list — components that exist, are tested, and do a specific job.</div>
       <h2>What I actually built.</h2>
     </div>
   </div>
 
   <ul class="artifacts">
     <li class="reveal">
-      <span class="a-name">Docling PDF pipeline</span>
-      <span class="a-desc">Page-anchored Markdown conversion with PyMuPDF pre-slicing and Tesseract OCR (German + English). Every downstream extraction unit carries a stable <span class="n">doc_id::section_id::anchor</span> that survives reruns and enables per-edge provenance.</span>
+      <span class="a-name">Document ingestion pipeline</span>
+      <span class="a-desc">Converts PDF manuals into clean, structured text with page-level anchors, using layout-aware parsing and OCR for German and English. Every extracted fact keeps a stable link back to its exact source page, so any answer can be traced to its origin.</span>
     </li>
     <li class="reveal">
       <span class="a-name">Structure-aware preprocessing</span>
-      <span class="a-desc">Eight-stage window / retrieval-unit / extraction-unit pipeline that preserves tables, enumerations, and narrative blocks as first-class semantic units. Ships <span class="n">1,257</span> RUs across three manuals.</span>
+      <span class="a-desc">An eight-stage pipeline that preserves tables, numbered lists, and procedures as intact units instead of shredding them into fragments — producing thousands of clean, self-contained retrieval passages from the source manuals.</span>
     </li>
     <li class="reveal">
-      <span class="a-name">Typed claim extraction</span>
-      <span class="a-desc">Six claim classes — RELATION, DEFINITION, ATTRIBUTE, CONSTRAINT, TABLE_FACT, REFERENCE — with a strict validator, per-type grounding rules, and deterministic fallback for tables.</span>
+      <span class="a-name">Typed fact extraction</span>
+      <span class="a-desc">Instead of forcing everything into generic triples, extracts six kinds of facts — definitions, attributes, rules, constraints, table entries, and cross-references — each checked by a strict validator before it can enter the knowledge base.</span>
     </li>
     <li class="reveal">
-      <span class="a-name">Predicate canonicalisation</span>
-      <span class="a-desc">Registry-driven predicate mapping with configurable embedding thresholds (<span class="n">0.84</span> high, <span class="n">0.76</span> low). Unknown-predicate JSONL routes into an ontology-induction loop.</span>
+      <span class="a-name">Vocabulary normalization</span>
+      <span class="a-desc">Maps the many ways a manual phrases the same relationship onto one consistent vocabulary, using tunable similarity thresholds, with an automated path for handling relationship types it hasn't seen before.</span>
     </li>
     <li class="reveal">
-      <span class="a-name">Evidence-Gated Edge Promotion</span>
-      <span class="a-desc">Two-tier candidate promotion (deterministic quote match → optional LLM span verifier). Only edges whose predicate and object appear as a contiguous span in the source XU become traversal-safe.</span>
+      <span class="a-name">Evidence-gated fact promotion</span>
+      <span class="a-desc">A two-stage check — exact-quote match, then an optional LLM verifier — that only lets a fact become part of the searchable graph if its exact wording appears in the source. No unverifiable facts get in.</span>
     </li>
     <li class="reveal">
-      <span class="a-name">Neo4j serving graph</span>
-      <span class="a-desc">Idempotent replace-doc ingestion, layered edges (<span class="n">layer=agg</span> vs <span class="n">layer=promoted</span>), scoped Bolt traversal, and a validator that catches orphan nodes, dangling edges, and evidence-count regressions.</span>
+      <span class="a-name">Knowledge graph store (Neo4j)</span>
+      <span class="a-desc">A production graph database with safe, repeatable document loading, separated high-confidence and candidate layers, document-scoped queries, and a validator that catches orphaned or unsupported entries before they reach users.</span>
     </li>
     <li class="reveal">
-      <span class="a-name">Hybrid retrieval router</span>
-      <span class="a-desc">BM25 (<code>rank_bm25</code>) + dense (<code>sentence-transformers</code> with disk-cache) + reciprocal-rank fusion → cross-encoder rerank → adaptive second pass when the answerability score falls below <span class="n">0.35</span>.</span>
+      <span class="a-name">Hybrid retrieval engine</span>
+      <span class="a-desc">Combines keyword search, semantic (embedding) search, and graph lookup, fuses the results, re-ranks them with a cross-encoder, and automatically widens the search when the top results look weak.</span>
     </li>
     <li class="reveal">
-      <span class="a-name">Graph expansion + backprojection</span>
-      <span class="a-desc">Seed entities ranked deterministically; Bolt query expands <code>[:RELATION]</code> filtered by <code>scope_doc</code>, <code>layer</code>, and <code>traversal_role</code>; retrieved edges backproject through the XU→RU bridge into the final ranking.</span>
+      <span class="a-name">Graph-guided evidence expansion</span>
+      <span class="a-desc">Starts from the entities in a question, walks the knowledge graph within the correct document, and pulls in connected supporting passages — extending reach beyond what any single keyword match would surface.</span>
     </li>
     <li class="reveal">
-      <span class="a-name">Paired-bootstrap eval harness</span>
-      <span class="a-desc">Per-question metrics, paired deltas with <span class="n">ci95_low</span> / <span class="n">ci95_high</span> / <span class="n">p_positive</span>, four-way failure labelling (ranking / pool-depth / first-stage / delivered), stratified by <code>requires_graph_reasoning</code> and <code>gold_source_type</code>.</span>
+      <span class="a-name">Evaluation harness</span>
+      <span class="a-desc">Per-question scoring with paired-bootstrap confidence intervals and automatic failure labelling — was a miss a ranking problem, a coverage gap, or a retrieval failure? — broken down by question type.</span>
     </li>
     <li class="reveal">
-      <span class="a-name">Answer evaluation</span>
-      <span class="a-desc">RAGAS v0.4 — Faithfulness, ContextRecall, FactualCorrectness, AnswerRelevancy — plus custom citation-supported and unsupported-claim rates. Judge model and prompts pinned in run manifest.</span>
+      <span class="a-name">Answer-quality evaluation</span>
+      <span class="a-desc">Scores generated answers on faithfulness, context recall, factual correctness, and answer relevancy using the RAGAS framework, plus custom checks for whether each claim is actually supported by a citation.</span>
     </li>
     <li class="reveal">
       <span class="a-name">Reproducibility layer</span>
-      <span class="a-desc">Hashed TOML configs, run manifests with SHA-256 of every input, batch breadcrumbs, and MLflow experiment tracking. Every result in the thesis can be traced back to a specific commit and manifest.</span>
+      <span class="a-desc">Hashed configuration files, run manifests that fingerprint every input, and experiment tracking with MLflow — so every reported number traces back to a specific code version and run.</span>
     </li>
   </ul>
 </section>
@@ -1443,15 +1568,15 @@
       <div class="principle reveal">
         <div class="p-num">03</div>
         <div>
-          <h4>Report the failures.</h4>
-          <p>My thesis reports a construction gate that its main run <em>fails</em>, with paired numbers explaining why the run was still worth keeping. Hiding a failing gate is a bigger risk than surfacing it.</p>
+          <h4>Report the honest result, not the flattering one.</h4>
+          <p>My benchmark shows the knowledge graph <em>losing</em> the headline accuracy number to plain text search — and I lead with that, then diagnose exactly why and where the graph still wins. A clean "we beat the baseline on everything" claim would have been easier and less true.</p>
         </div>
       </div>
       <div class="principle reveal">
         <div class="p-num">04</div>
         <div>
           <h4>Paired-bootstrap or it didn't happen.</h4>
-          <p>Point estimates lie under noise. Every retrieval improvement I claim is defended with paired confidence intervals over the same 122 questions, so wins are hard to accidentally invent.</p>
+          <p>Point estimates lie under noise. Every retrieval improvement I claim is defended with paired confidence intervals over the same benchmark questions, so wins are hard to accidentally invent.</p>
         </div>
       </div>
       <div class="principle reveal">
@@ -1509,8 +1634,8 @@
     revealTargets.forEach(function (el) { revealObs.observe(el); });
   }
 
-  // ---------- 2. architecture arrow draw-in ----------
-  var archTargets = document.querySelectorAll('.arch');
+  // ---------- 2. architecture arrow draw-in + comparison bar fills ----------
+  var archTargets = document.querySelectorAll('.arch, .cmp');
   if (reduced || !('IntersectionObserver' in window)) {
     archTargets.forEach(function (el) { el.classList.add('in'); });
   } else {
